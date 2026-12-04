@@ -1,0 +1,7 @@
+[
+  {"prompt": "Summarise: the quarterly revenue grew 12 percent driven by enterprise renewals while churn fell.", "must_contain": ["revenue", "churn"], "min_words": 5},
+  {"prompt": "Summarise: the migration to the new database finished early and latency dropped by half.", "must_contain": ["migration", "latency"], "min_words": 5},
+  {"prompt": "Summarise: support tickets about login failures doubled after the release of version 2.4.", "must_contain": ["login", "release"], "min_words": 5},
+  {"prompt": "Summarise: the board approved the hiring plan for three backend engineers and one designer.", "must_contain": ["hiring", "engineers"], "min_words": 5},
+  {"prompt": "Summarise: the outage lasted forty minutes and was caused by an expired certificate on the gateway.", "must_contain": ["outage", "certificate"], "min_words": 5}
+]

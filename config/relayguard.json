@@ -1,0 +1,39 @@
+{
+  "listen": ":8080",
+  "admin_key": "dev-admin-change-me",
+  "ledger_path": "",
+  "providers": [
+    {"name": "mock-cheap",   "type": "mock", "base_delay_ms": 120, "price": {"input_per_1k": 0.0005, "output_per_1k": 0.0015}},
+    {"name": "mock-fast",    "type": "mock", "base_delay_ms": 40,  "price": {"input_per_1k": 0.002,  "output_per_1k": 0.006}},
+    {"name": "mock-premium", "type": "mock", "base_delay_ms": 300, "price": {"input_per_1k": 0.01,   "output_per_1k": 0.03}}
+  ],
+  "routes": {
+    "default": {
+      "strategy": "priority",
+      "providers": ["mock-cheap", "mock-fast", "mock-premium"],
+      "timeout_ms": 3000, "attempt_timeout_ms": 1000, "log_content": true
+    },
+    "summarisation": {
+      "strategy": "priority",
+      "providers": ["mock-premium", "mock-cheap"],
+      "max_cost_usd": 0.01,
+      "timeout_ms": 1800, "attempt_timeout_ms": 900, "log_content": true
+    },
+    "fastest": {
+      "strategy": "lowest_p95",
+      "providers": ["mock-cheap", "mock-fast"],
+      "timeout_ms": 3000, "attempt_timeout_ms": 1000, "log_content": true
+    },
+    "sensitive": {
+      "strategy": "priority",
+      "providers": ["mock-premium", "mock-cheap"],
+      "allowed_providers": ["mock-premium"],
+      "timeout_ms": 3000, "attempt_timeout_ms": 1500, "log_content": false
+    }
+  },
+  "tenants": [
+    {"name": "acme", "api_key": "demo-key", "rps": 50, "burst": 100}
+  ],
+  "retry":   {"max_attempts_per_provider": 2, "budget": 2, "base_ms": 50, "max_ms": 400},
+  "breaker": {"failure_threshold": 3, "cooldown_ms": 5000}
+}

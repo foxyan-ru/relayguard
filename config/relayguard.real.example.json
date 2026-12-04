@@ -1,0 +1,24 @@
+{
+  "listen": ":8080",
+  "admin_key": "",
+  "ledger_path": "ledger.jsonl",
+  "providers": [
+    {"name": "openai-cheap", "type": "openai", "base_url": "https://api.openai.com/v1",
+     "api_key_env": "OPENAI_API_KEY", "model": "REPLACE_WITH_A_MODEL_ID",
+     "price": {"input_per_1k": 0.0, "output_per_1k": 0.0}},
+    {"name": "anthropic-main", "type": "anthropic", "base_url": "https://api.anthropic.com",
+     "api_key_env": "ANTHROPIC_API_KEY", "model": "REPLACE_WITH_A_MODEL_ID",
+     "price": {"input_per_1k": 0.0, "output_per_1k": 0.0}},
+    {"name": "mock-last-resort", "type": "mock", "base_delay_ms": 50,
+     "price": {"input_per_1k": 0.0, "output_per_1k": 0.0}}
+  ],
+  "routes": {
+    "default": {"strategy": "priority", "providers": ["openai-cheap", "anthropic-main"],
+                "timeout_ms": 20000, "attempt_timeout_ms": 10000, "log_content": false},
+    "sensitive": {"strategy": "priority", "providers": ["anthropic-main"],
+                  "allowed_providers": ["anthropic-main"], "timeout_ms": 20000, "log_content": false}
+  },
+  "tenants": [{"name": "my-app", "api_key_env": "RELAYGUARD_TENANT_KEY", "rps": 20, "burst": 40}],
+  "retry":   {"max_attempts_per_provider": 2, "budget": 2, "base_ms": 200, "max_ms": 2000},
+  "breaker": {"failure_threshold": 5, "cooldown_ms": 30000}
+}

@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - run: go vet ./... && go test -race ./...
+      - name: Eval regression gate
+        run: |
+          go build -o bin/relayguard ./cmd/relayguard
+          go build -o bin/relayguard-eval ./cmd/relayguard-eval
+          ./bin/relayguard -config config/relayguard.json & sleep 2
+          ./bin/relayguard-eval -min-pass 0.9
